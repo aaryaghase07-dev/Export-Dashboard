@@ -22,6 +22,29 @@ ExportFlow is a web-based dashboard designed to demonstrate the export lead gene
 6. Email History
 7. Reports and Analytics
 
+
+## Project Screenshots
+
+### 1. Dashboard
+![Dashboard](public/images/dashboard.png)
+
+### 2. Buyer Discovery
+![Buyer Discovery](public/images/discovery.png)
+
+### 3. All Buyers
+![All Buyers](public/images/buyers.png)
+
+### 4. Email Validation
+![Email Validation](public/images/validation.png)
+
+### 5. AI Classification
+![AI Classification](public/images/classification.png)
+
+### 6. Email History
+![Email History](public/images/history.png)
+
+### 7. Reports
+![Reports](public/images/report.png)
 ## Installation
 
 1. Clone or download the project.
