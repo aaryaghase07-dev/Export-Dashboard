@@ -45,21 +45,48 @@ ExportFlow is a web-based dashboard designed to demonstrate the export lead gene
 
 ### 7. Reports
 ![Reports](public/images/report.png)
-## Installation
 
-1. Clone or download the project.
-2. Open the project folder in VS Code.
-3. Install dependencies:
 
+
+
+## Installation & Setup
+
+1. Clone the GitHub repository:
+
+   ```bash
+   git clone https://github.com/aaryaghase07-dev/Export-Dashboard.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd Export-Dashboard
+   ```
+
+3. Install all required dependencies:
+
+   ```bash
    npm install
+   ```
 
-4. Start the application:
+   This installs Express.js, EJS and other dependencies listed in `package.json`.
 
+4. Start the development server:
+
+   ```bash
    npm run dev
+   ```
 
-5. Open in browser:
+5. Open your browser:
 
-   http://localhost:3000
+   `http://localhost:3000`
+
+## Requirements
+
+- Node.js
+- npm
+- VS Code (recommended)
+
 
 ## Note
 This is a demonstration project. Buyer records and reports use sample data. Email validation checks email format only, and buyer classification uses rule-based logic. Live buyer discovery and Gemini AI integration are not implemented.
