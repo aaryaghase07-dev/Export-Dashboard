@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Discovery</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>ExportFlow</h2>
+
+        
+         <%- include("include/nav.ejs") %>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Buyer Discovery</h2>
+            <p>Find international buyers</p>
+        </header>
+
+        <section class="buyers-section">
+
+            <h2>Search Potential Buyers</h2>
+
+            <form id="searchForm">
+
+                <label>Product Name</label>
+                <input type="text" id="product"
+                    placeholder="e.g. Mangoes" required>
+
+                <label>Target Country</label>
+                <select id="country" required>
+                    <option value="">Select Country</option>
+                    <option>UAE</option>
+                    <option>USA</option>
+                    <option>UK</option>
+                    <option>Singapore</option>
+                    <option>Germany</option>
+                </select>
+
+                <label>Buyer Type</label>
+                <select id="buyerType" required>
+                    <option value="">Select Buyer Type</option>
+                    <option>Importer</option>
+                    <option>Wholesaler</option>
+                    <option>Distributor</option>
+                    <option>Retailer</option>
+                </select>
+
+                <button type="submit">Search Buyers</button>
+
+            </form>
+
+            <div id="searchMessage"></div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>

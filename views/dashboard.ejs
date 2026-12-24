@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Export Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>ExportFlow</h2>
+
+         <%- include("include/nav.ejs") %>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Dashboard Overview</h2>
+            <p>Welcome, Admin</p>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Buyers</h3>
+                <h1>250</h1>
+                <p>Discovered companies</p>
+            </div>
+
+            <div class="card">
+                <h3>Valid Emails</h3>
+                <h1>180</h1>
+                <p>Verified format and domain</p>
+            </div>
+
+            <div class="card">
+                <h3>Potential Buyers</h3>
+                <h1>120</h1>
+                <p>AI classified leads</p>
+            </div>
+
+            <div class="card">
+                <h3>Emails Sent</h3>
+                <h1>90</h1>
+                <p>Outreach activity</p>
+            </div>
+
+        </section>
+
+        <!-- Recent Buyers -->
+        <section class="buyers-section">
+            <h2>Recent Buyers</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Country</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Dubai Fresh Imports</td>
+                        <td>UAE</td>
+                        <td>sales@example.com</td>
+                        <td>Valid</td>
+                    </tr>
+
+                    <tr>
+                        <td>Global Food Traders</td>
+                        <td>Singapore</td>
+                        <td>info@example.com</td>
+                        <td>Pending</td>
+                    </tr>
+
+                    <tr>
+                        <td>Fresh Market Ltd</td>
+                        <td>UK</td>
+                        <td>contact@example.com</td>
+                        <td>Valid</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>

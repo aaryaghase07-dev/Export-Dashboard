@@ -1,0 +1,543 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f4f9;
+    color: #29243a;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 240px;
+    background: #25163d;
+    color: white;
+    padding: 25px 15px;
+}
+
+.sidebar h2 {
+    margin-bottom: 35px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #d8cde9;
+    text-decoration: none;
+    padding: 13px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #7042a5;
+    color: white;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #777;
+}
+
+.card h1 {
+    margin: 15px 0 8px;
+    color: #7042a5;
+}
+
+.card p {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Buyers Table */
+
+.buyers-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.buyers-section h2 {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f8f6fb;
+    color: #555;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 150px;
+        padding: 15px 8px;
+    }
+
+    .sidebar h2 {
+        font-size: 18px;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+/* Buyer Discovery Form */
+
+#searchForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 550px;
+    margin-top: 25px;
+}
+
+#searchForm label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#searchForm input,
+#searchForm select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+#searchForm input:focus,
+#searchForm select:focus {
+    border-color: #7042a5;
+}
+
+#searchForm button {
+    padding: 13px;
+    background: #7042a5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#searchForm button:hover {
+    background: #563080;
+}
+
+#searchMessage {
+    margin-top: 20px;
+    color: #7042a5;
+}
+
+
+
+
+
+/* Dashboard page layout */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: #25163d;
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar h2 {
+    margin-bottom: 25px;
+    color: white;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #7042a5;
+}
+
+/* Main content */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+    background: #f5f4f9;
+}
+
+/* Page heading */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #25163d;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #666;
+}
+
+/* Centered form container */
+
+.form-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Form */
+
+#emailForm,
+#classificationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+#emailForm label,
+#classificationForm label {
+    font-weight: 600;
+    color: #333;
+}
+
+#emailForm input,
+#classificationForm input,
+#classificationForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#emailForm input:focus,
+#classificationForm input:focus,
+#classificationForm select:focus {
+    outline: none;
+    border-color: #7042a5;
+}
+
+/* Buttons */
+
+#emailForm button,
+#classificationForm button {
+    padding: 13px;
+    background: #7042a5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#emailForm button:hover,
+#classificationForm button:hover {
+    background: #563080;
+}
+
+/* Results */
+
+#emailResult,
+#classificationResult {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: auto;
+        min-width: 0;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+
+
+
+/* Email History Table */
+
+.history-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.history-table th,
+.history-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.history-table th {
+    background: #f5f4f9;
+    color: #25163d;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.sent {
+    background: #d8f5e3;
+    color: #168344;
+}
+
+.status.pending {
+    background: #fff0cc;
+    color: #9a6700;
+}
+
+.status.failed {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+
+
+
+
+
+
+
+
+/* Reports */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.report-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.report-card h3 {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.report-card h2 {
+    color: #7042a5;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.report-card p {
+    color: #888;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* All Buyers Page */
+
+.buyers-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.buyers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.buyers-header h3 {
+    color: #25163d;
+}
+
+#buyerSearch {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.buyers-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.buyers-table th,
+.buyers-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.buyers-table th {
+    background: #f5f4f9;
+    color: #25163d;
+}
+
+@media (max-width: 600px) {
+    .buyers-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #buyerSearch {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+

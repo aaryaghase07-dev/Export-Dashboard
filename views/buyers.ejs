@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Buyers | ExportFlow</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <h2>ExportFlow</h2>
+              <%- include("include/nav.ejs") %>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-header">
+                <h1>All Buyers</h1>
+                <p>View and manage your export buyer records.</p>
+            </div>
+
+            <div class="buyers-container">
+
+                <div class="buyers-header">
+                    <h3>Buyer Records</h3>
+                    <input
+                        type="text"
+                        id="buyerSearch"
+                        placeholder="Search buyers..."
+                    >
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="buyers-table">
+                        <thead>
+                            <tr>
+                                <th>Company Name</th>
+                                <th>Country</th>
+                                <th>Email</th>
+                                <th>Buyer Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="buyersTableBody">
+                            <tr>
+                                <td>Dubai Fresh Imports</td>
+                                <td>UAE</td>
+                                <td>sales@example.com</td>
+                                <td>Importer</td>
+                                <td><span class="status sent">Valid</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Global Food Traders</td>
+                                <td>Singapore</td>
+                                <td>info@example.com</td>
+                                <td>Wholesaler</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Fresh Market Ltd</td>
+                                <td>UK</td>
+                                <td>contact@example.com</td>
+                                <td>Importer</td>
+                                <td><span class="status sent">Valid</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
