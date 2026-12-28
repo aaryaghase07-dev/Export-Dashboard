@@ -47,30 +47,20 @@
                         </thead>
 
                         <tbody id="buyersTableBody">
-                            <tr>
-                                <td>Dubai Fresh Imports</td>
-                                <td>UAE</td>
-                                <td>sales@example.com</td>
-                                <td>Importer</td>
-                                <td><span class="status sent">Valid</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>Global Food Traders</td>
-                                <td>Singapore</td>
-                                <td>info@example.com</td>
-                                <td>Wholesaler</td>
-                                <td><span class="status pending">Pending</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>Fresh Market Ltd</td>
-                                <td>UK</td>
-                                <td>contact@example.com</td>
-                                <td>Importer</td>
-                                <td><span class="status sent">Valid</span></td>
-                            </tr>
-                        </tbody>
+    <% buyers.forEach((buyer) => { %>
+        <tr>
+            <td><%= buyer.company_name %></td>
+            <td><%= buyer.country %></td>
+            <td><%= buyer.email %></td>
+            <td><%= buyer.buyer_type %></td>
+            <td>
+                <span class="status <%= buyer.status === 'Valid' ? 'sent' : 'pending' %>">
+                    <%= buyer.status %>
+                </span>
+            </td>
+        </tr>
+    <% }) %>
+</tbody>
                     </table>
                 </div>
 

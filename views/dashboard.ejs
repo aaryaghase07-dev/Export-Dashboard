@@ -30,28 +30,24 @@
         <section class="stats">
 
             <div class="card">
-                <h3>Total Buyers</h3>
-                <h1>250</h1>
-                <p>Discovered companies</p>
-            </div>
+    <h3>Total Buyers</h3>
+    <h1><%= totalBuyers %></h1>
+    <p>Discovered companies</p>
+</div>
 
             <div class="card">
                 <h3>Valid Emails</h3>
-                <h1>180</h1>
+                <h1><%=validEmails%></h1>
                 <p>Verified format and domain</p>
             </div>
 
-            <div class="card">
-                <h3>Potential Buyers</h3>
-                <h1>120</h1>
-                <p>AI classified leads</p>
-            </div>
+           
 
             <div class="card">
-                <h3>Emails Sent</h3>
-                <h1>90</h1>
-                <p>Outreach activity</p>
-            </div>
+    <h3>Emails Sent</h3>
+    <h1><%= emailsSent %></h1>
+    <p>Outreach activity</p>
+</div>
 
         </section>
 
@@ -70,27 +66,15 @@
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td>Dubai Fresh Imports</td>
-                        <td>UAE</td>
-                        <td>sales@example.com</td>
-                        <td>Valid</td>
-                    </tr>
-
-                    <tr>
-                        <td>Global Food Traders</td>
-                        <td>Singapore</td>
-                        <td>info@example.com</td>
-                        <td>Pending</td>
-                    </tr>
-
-                    <tr>
-                        <td>Fresh Market Ltd</td>
-                        <td>UK</td>
-                        <td>contact@example.com</td>
-                        <td>Valid</td>
-                    </tr>
-                </tbody>
+    <% buyers.forEach((buyer) => { %>
+        <tr>
+            <td><%= buyer.company_name %></td>
+            <td><%= buyer.country %></td>
+            <td><%= buyer.email %></td>
+            <td><%= buyer.status %></td>
+        </tr>
+    <% }) %>
+</tbody>
             </table>
 
         </section>
@@ -98,7 +82,7 @@
     </main>
 </div>
 
-<script src="/js/script.js"></script>
+
 
 </body>
 </html>
