@@ -285,6 +285,23 @@ th {
 
 
 
+.send-email-btn {
+    background: #6c35b5;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.send-email-btn:hover {
+    background: #51258f;
+}
+
+
+
+
 
 /* Dashboard page layout */
 
@@ -657,5 +674,59 @@ th {
         width: 100%;
         box-sizing: border-box;
     }
+}
+
+
+
+
+
+
+
+.email-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.email-modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.email-modal-content h3 {
+    color: #6c35b5;
+    margin-bottom: 15px;
+}
+
+.email-modal-content label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+.email-modal-content input,
+.email-modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.email-modal-content textarea {
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+#closeEmailModal {
+    padding: 8px 14px;
+    margin-left: 8px;
+    cursor: pointer;
 }
 

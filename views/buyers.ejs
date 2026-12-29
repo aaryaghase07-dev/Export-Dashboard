@@ -25,14 +25,21 @@
 
             <div class="buyers-container">
 
-                <div class="buyers-header">
-                    <h3>Buyer Records</h3>
-                    <input
-                        type="text"
-                        id="buyerSearch"
-                        placeholder="Search buyers..."
-                    >
-                </div>
+               <div class="buyers-header">
+    <h3>Buyer Records</h3>
+
+    <div>
+        <input
+            type="text"
+            id="buyerSearch"
+            placeholder="Search buyers..."
+        >
+
+        <button type="button" id="customEmailBtn" class="send-email-btn">
+            + Custom Email
+        </button>
+    </div>
+</div>
 
                 <div class="table-wrapper">
                     <table class="buyers-table">
@@ -43,6 +50,7 @@
                                 <th>Email</th>
                                 <th>Buyer Type</th>
                                 <th>Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
 
@@ -54,11 +62,25 @@
             <td><%= buyer.email %></td>
             <td><%= buyer.buyer_type %></td>
             <td>
-                <span class="status <%= buyer.status === 'Valid' ? 'sent' : 'pending' %>">
-                    <%= buyer.status %>
-                </span>
-            </td>
-        </tr>
+    <span class="status <%= buyer.status === 'Valid' ? 'sent' : 'pending' %>">
+        <%= buyer.status %>
+    </span>
+</td>
+
+<td>
+    <% if (buyer.email && buyer.email !== "Not Available") { %>
+        <button
+            type="button"
+            class="send-email-btn"
+            data-email="<%= buyer.email %>"
+            data-company="<%= buyer.company_name %>">
+            Send Email
+        </button>
+    <% } else { %>
+        <span>No Email</span>
+    <% } %>
+</td>
+</tr>
     <% }) %>
 </tbody>
                     </table>
@@ -69,6 +91,39 @@
         </main>
 
     </div>
+
+
+    <div id="emailModal" class="email-modal" style="display: none;">
+    <div class="email-modal-content">
+        <h3>Send Email</h3>
+
+        <p id="emailCompany"></p>
+
+        <form id="sendEmailForm">
+           <div id="customRecipientGroup" style="display: none;">
+    <label>Recipient Email</label>
+    <input
+        type="email"
+        id="recipientEmail"
+        placeholder="Enter recipient email"
+    >
+</div>
+            <label>Subject</label>
+            <input type="text" id="emailSubject" required>
+
+            <label>Message</label>
+            <textarea id="emailMessage" rows="6" required></textarea>
+
+            <button type="submit" class="send-email-btn">
+                Send Email
+            </button>
+
+            <button type="button" id="closeEmailModal">
+                Cancel
+            </button>
+        </form>
+    </div>
+</div>
 
     <script src="/js/script.js"></script>
 </body>

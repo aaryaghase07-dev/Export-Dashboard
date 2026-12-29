@@ -7,6 +7,27 @@ console.log(
         : "Tavily API key not found!"
 );
 
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS
+    }
+});
+
+transporter.verify((error, success) => {
+    if (error) {
+        console.log("Gmail connection failed:", error);
+    } else {
+        console.log("Gmail server is ready to send emails!");
+    }
+});
+
+
+
+
 const express=require("express")
 const app=express();
 
@@ -245,6 +266,82 @@ app.post("/api/save-buyer", (req, res) => {
         );
 
     });
+
+});
+
+
+
+app.get("/test-email", async (req, res) => {
+    try {
+        await transporter.sendMail({
+            from: process.env.EMAIL_USER,
+            to: process.env.EMAIL_USER,
+            subject: "ExportFlow Test Email",
+            text: "Hello! ExportFlow email sending is working successfully."
+        });
+
+        res.send("Test email sent successfully!");
+
+    } catch (error) {
+        console.log("Email sending failed:", error);
+        res.status(500).send("Email sending failed.");
+    }
+});
+
+
+app.post("/api/send-email", async (req, res) => {
+
+   const { email, subject, message } = req.body;
+const company = req.body.company || "Custom Recipient";
+
+    if (!company || !email || !subject || !message) {
+        return res.status(400).json({
+            message: "Please fill all fields."
+        });
+    }
+
+    try {
+
+        // Send email
+        await transporter.sendMail({
+            from: process.env.EMAIL_USER,
+            to: email,
+            subject: subject,
+            text: message
+        });
+
+        // Save successful email in MySQL
+        const sql = `
+            INSERT INTO email_history
+            (company_name, email, subject, status)
+            VALUES (?, ?, ?, ?)
+        `;
+
+        db.query(sql, [company, email, subject, "Sent"], (err) => {
+
+            if (err) {
+                console.log("Email history error:", err);
+
+                return res.status(500).json({
+                    message: "Email sent, but history could not be saved."
+                });
+            }
+
+            res.json({
+                message: "Email sent successfully!"
+            });
+
+        });
+
+    } catch (error) {
+
+        console.log("Email sending error:", error);
+
+        res.status(500).json({
+            message: "Unable to send email. Please try again."
+        });
+
+    }
 
 });
 

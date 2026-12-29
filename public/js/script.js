@@ -152,6 +152,95 @@ row.append(company, countryCell, emailCell, website, action);
 
 
 
+// Email Modal Functionality
+
+// Email Modal Functionality
+
+const emailModal = document.getElementById("emailModal");
+const emailCompany = document.getElementById("emailCompany");
+const recipientEmail = document.getElementById("recipientEmail");
+const customRecipientGroup = document.getElementById("customRecipientGroup");
+
+// Saved Buyer Email
+document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("send-email-btn") &&
+        e.target.dataset.email) {
+
+        const email = e.target.dataset.email;
+        const company = e.target.dataset.company;
+
+        recipientEmail.value = email;
+        recipientEmail.disabled = true;
+        customRecipientGroup.style.display = "none";
+
+        emailCompany.textContent = "To: " + company + " (" + email + ")";
+        emailCompany.dataset.company = company;
+
+        emailModal.style.display = "flex";
+    }
+});
+
+// Custom Email
+document.getElementById("customEmailBtn").addEventListener("click", function () {
+    recipientEmail.value = "";
+    recipientEmail.disabled = false;
+    customRecipientGroup.style.display = "block";
+
+    emailCompany.textContent = "Send an email to your chosen recipient";
+    emailCompany.dataset.company = "Custom Recipient";
+
+    emailModal.style.display = "flex";
+});
+
+// Send Email Form Submission
+
+const sendEmailForm = document.getElementById("sendEmailForm");
+
+if (sendEmailForm) {
+
+    sendEmailForm.addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        const email = recipientEmail.value;
+        const company = emailCompany.dataset.company;
+        const subject = document.getElementById("emailSubject").value;
+        const message = document.getElementById("emailMessage").value;
+
+        try {
+
+            const response = await fetch("/api/send-email", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    company,
+                    email,
+                    subject,
+                    message
+                })
+            });
+
+            const data = await response.json();
+
+            alert(data.message);
+
+            if (response.ok) {
+                sendEmailForm.reset();
+                emailModal.style.display = "none";
+            }
+
+        } catch (error) {
+
+            console.log(error);
+            alert("Unable to send email.");
+
+        }
+
+    });
+
+}
 
 
 
@@ -161,158 +250,9 @@ row.append(company, countryCell, emailCell, website, action);
 
 
 
-// const searchForm = document.getElementById('searchForm');
-
-// if (searchForm) {
-//     searchForm.addEventListener('submit', async (event) => {
-//         event.preventDefault();
-
-//         const product = document.getElementById('product').value;
-//         const country = document.getElementById('country').value;
-//         const buyerType = document.getElementById('buyerType').value;
-
-//         try {
-//             const response = await fetch('/api/search-buyers', {
-//                 method: 'POST',
-//                 headers: {
-//                     'Content-Type': 'application/json'
-//                 },
-//                 body: JSON.stringify({
-//                     product,
-//                     country,
-//                     buyerType
-//                 })
-//             });
-
-//             const data = await response.json();
-
-//             document.getElementById('searchMessage').innerHTML =
-//                 `<p>${data.message}</p>
-//                  <p>Product: ${data.searchDetails.product}</p>
-//                  <p>Country: ${data.searchDetails.country}</p>
-//                  <p>Buyer Type: ${data.searchDetails.buyerType}</p>`;
-
-//         } catch (error) {
-//             document.getElementById('searchMessage').textContent =
-//                 'Something went wrong!';
-//         }
-//     });
-// }
 
 
 
 
 
 
-
-
-
-// const emailForm = document.getElementById('emailForm');
-
-// if (emailForm) {
-//     emailForm.addEventListener('submit', async (event) => {
-//         event.preventDefault();
-
-//         const email = document.getElementById('email').value;
-
-//         try {
-//             const response = await fetch('/api/validate-email', {
-//                 method: 'POST',
-//                 headers: {
-//                     'Content-Type': 'application/json'
-//                 },
-//                 body: JSON.stringify({ email })
-//             });
-
-//             const data = await response.json();
-
-//             document.getElementById('emailResult').innerHTML =
-//                 `<h3>${data.status}</h3>
-//                  <p>${data.message}</p>`;
-
-//         } catch (error) {
-//             document.getElementById('emailResult').textContent =
-//                 'Something went wrong!';
-//         }
-//     });
-// }
-
-
-
-
-
-// // All Buyers Search
-
-// const buyerSearch = document.getElementById('buyerSearch');
-
-// if (buyerSearch) {
-//     buyerSearch.addEventListener('input', () => {
-
-//         const searchValue = buyerSearch.value.toLowerCase();
-
-//         const rows = document.querySelectorAll(
-//             '#buyersTableBody tr'
-//         );
-
-//         rows.forEach(row => {
-//             const buyerDetails = row.textContent.toLowerCase();
-
-//             if (buyerDetails.includes(searchValue)) {
-//                 row.style.display = '';
-//             } else {
-//                 row.style.display = 'none';
-//             }
-//         });
-
-//     });
-// }
-
-
-// // AI Buyer Classification
-
-// const classificationForm = document.getElementById('classificationForm');
-
-// if (classificationForm) {
-
-//     classificationForm.addEventListener('submit', async (event) => {
-
-//         event.preventDefault();
-
-//         const company = document.getElementById('company').value;
-//         const buyerCountry = document.getElementById('buyerCountry').value;
-//         const buyerCategory = document.getElementById('buyerCategory').value;
-
-//         try {
-
-//             const response = await fetch('/api/classify-buyer', {
-//                 method: 'POST',
-//                 headers: {
-//                     'Content-Type': 'application/json'
-//                 },
-//                 body: JSON.stringify({
-//                     company,
-//                     buyerCountry,
-//                     buyerCategory
-//                 })
-//             });
-
-//             const data = await response.json();
-
-//             document.getElementById('classificationResult').innerHTML = `
-//                 <h3>${data.classification}</h3>
-//                 <p>${data.message}</p>
-//                 <p>Company: ${data.company}</p>
-//                 <p>Country: ${data.country}</p>
-//                 <p>Buyer Type: ${data.buyerType}</p>
-//             `;
-
-//         } catch (error) {
-
-//             document.getElementById('classificationResult').textContent =
-//                 'Something went wrong!';
-
-//         }
-
-//     });
-
-// }
