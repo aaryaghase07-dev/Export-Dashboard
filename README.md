@@ -37,14 +37,10 @@ ExportFlow is a web-based dashboard designed to demonstrate the export lead gene
 ### 4. Email Validation
 ![Email Validation](public/images/validation.png)
 
-### 5. AI Classification
-![AI Classification](public/images/classification.png)
 
-### 6. Email History
+
+### 5. Email History
 ![Email History](public/images/history.png)
-
-### 7. Reports
-![Reports](public/images/report.png)
 
 
 
