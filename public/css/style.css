@@ -730,3 +730,100 @@ th {
     cursor: pointer;
 }
 
+
+
+
+
+
+
+/* Email Validation Result */
+
+.email-result {
+    margin-top: 20px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+}
+
+.email-result.valid {
+    display: block;
+    background: #e8f7ed;
+    color: #218838;
+    border: 1px solid #b7e4c7;
+}
+
+.email-result.invalid {
+    display: block;
+    background: #fdeaea;
+    color: #dc3545;
+    border: 1px solid #f5c2c7;
+}
+
+.email-result.warning {
+    display: block;
+    background: #fff4d6;
+    color: #946c00;
+    border: 1px solid #ffe08a;
+}
+
+
+
+/* Saved Buyers Validation */
+
+.saved-buyers-section {
+    margin-top: 30px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+.saved-buyers-section table {
+    width: 100%;
+    min-width: 650px;
+}
+
+.saved-buyers-section h2 {
+    color: #6c35b5;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.saved-buyers-section .history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.saved-buyers-section .history-table th {
+    background: #f5f0fc;
+    color: #51258f;
+    padding: 13px;
+    text-align: left;
+}
+
+.saved-buyers-section .history-table td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.validate-buyer-btn {
+    background: #6c35b5;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.validate-buyer-btn:hover {
+    background: #51258f;
+}
+

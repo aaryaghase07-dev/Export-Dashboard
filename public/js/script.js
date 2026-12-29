@@ -29,16 +29,6 @@ if (buyerSearch) {
 
 
 
-
-
-
-
-
-
-
-
-
-
 const searchForm = document.getElementById("searchForm");
 
 if (searchForm) {
@@ -180,17 +170,22 @@ document.addEventListener("click", function (e) {
     }
 });
 
+
 // Custom Email
-document.getElementById("customEmailBtn").addEventListener("click", function () {
-    recipientEmail.value = "";
-    recipientEmail.disabled = false;
-    customRecipientGroup.style.display = "block";
+const customEmailBtn = document.getElementById("customEmailBtn");
 
-    emailCompany.textContent = "Send an email to your chosen recipient";
-    emailCompany.dataset.company = "Custom Recipient";
+if (customEmailBtn) {
+    customEmailBtn.addEventListener("click", function () {
+        recipientEmail.value = "";
+        recipientEmail.disabled = false;
+        customRecipientGroup.style.display = "block";
 
-    emailModal.style.display = "flex";
-});
+        emailCompany.textContent = "Send an email to your chosen recipient";
+        emailCompany.dataset.company = "Custom Recipient";
+
+        emailModal.style.display = "flex";
+    });
+}
 
 // Send Email Form Submission
 
@@ -241,6 +236,120 @@ if (sendEmailForm) {
     });
 
 }
+
+// Close Email Modal
+const closeEmailModal = document.getElementById("closeEmailModal");
+
+if (closeEmailModal) {
+    closeEmailModal.addEventListener("click", function () {
+        emailModal.style.display = "none";
+    });
+}
+
+
+
+
+// Email Validation Form
+
+const emailForm = document.getElementById("emailForm");
+
+if (emailForm) {
+    emailForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const emailResult = document.getElementById("emailResult");
+
+        try {
+            const response = await fetch("/api/validate-email", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await response.json();
+
+           emailResult.textContent = data.message;
+
+emailResult.className = "email-result";
+
+if (data.status === "Valid") {
+    emailResult.classList.add("valid");
+} else if (data.status === "Invalid") {
+    emailResult.classList.add("invalid");
+} else {
+    emailResult.classList.add("warning");
+}
+        } catch (error) {
+            console.log(error);
+            emailResult.textContent = "Something went wrong.";
+            emailResult.style.color = "red";
+        }
+    });
+}
+
+
+
+
+
+
+
+
+
+// Validate Saved Buyers
+
+const validateBuyerButtons = document.querySelectorAll(".validate-buyer-btn");
+
+validateBuyerButtons.forEach((button) => {
+    button.addEventListener("click", async function () {
+
+        const email = this.dataset.email;
+        const buyerId = this.dataset.id;
+        const emailResult = document.getElementById("emailResult");
+        const emailInput = document.getElementById("email");
+
+        emailInput.value = email;
+        emailResult.textContent = "Checking email...";
+        emailResult.className = "email-result warning";
+
+        try {
+            const response = await fetch("/api/validate-email", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+               body: JSON.stringify({ email, buyerId })
+            });
+
+            const data = await response.json();
+
+            emailResult.textContent = data.message;
+            emailResult.className = "email-result";
+
+            if (data.status === "Valid") {
+                emailResult.classList.add("valid");
+            } else if (data.status === "Invalid") {
+                emailResult.classList.add("invalid");
+            } else {
+                emailResult.classList.add("warning");
+            }
+
+        } catch (error) {
+            console.log(error);
+            emailResult.textContent = "Unable to verify email.";
+            emailResult.className = "email-result warning";
+        }
+    });
+});
+
+
+
+
+
+
+
 
 
 

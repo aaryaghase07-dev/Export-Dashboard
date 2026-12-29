@@ -39,7 +39,46 @@
 
                 </form>
 
-                <div id="emailResult"></div>
+                <div id="emailResult" class="email-result"></div>
+                <div class="saved-buyers-section">
+    <h2>Saved Buyers</h2>
+
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Company Name</th>
+                <th>Country</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% buyers.forEach((buyer) => { %>
+                <tr>
+                    <td><%= buyer.company_name %></td>
+                    <td><%= buyer.country %></td>
+                    <td><%= buyer.email %></td>
+                    <td>
+                       <button
+    type="button"
+    class="validate-buyer-btn"
+    data-id="<%= buyer.id %>"
+    data-email="<%= buyer.email %>">
+    Validate
+</button>
+                    </td>
+                </tr>
+            <% }) %>
+
+            <% if (buyers.length === 0) { %>
+                <tr>
+                    <td colspan="4">No saved buyers with email addresses.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
             </div>
 
         </main>

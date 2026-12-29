@@ -7,6 +7,8 @@ console.log(
         : "Tavily API key not found!"
 );
 
+const dns = require("dns").promises;
+
 const nodemailer = require("nodemailer");
 
 const transporter = nodemailer.createTransport({
@@ -346,7 +348,123 @@ const company = req.body.company || "Custom Recipient";
 });
 
 
+app.get("/history", (req, res) => {
+    const sql = "SELECT * FROM email_history ORDER BY sent_at DESC";
 
+    db.query(sql, (err, results) => {
+        if (err) {
+            console.log("Email history error:", err);
+            return res.status(500).send("Unable to load email history.");
+        }
+
+        res.render("history", {
+            emails: results
+        });
+    });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+app.get("/validation", (req, res) => {
+    const sql = `
+        SELECT id, company_name, email, country
+        FROM buyers
+        WHERE email IS NOT NULL
+        AND email != ''
+        AND email != 'Not Available'
+    `;
+
+    db.query(sql, (err, results) => {
+        if (err) {
+            console.log("Buyer validation error:", err);
+            return res.status(500).send("Unable to load buyers.");
+        }
+
+        res.render("validation.ejs", {
+            buyers: results
+        });
+    });
+});
+
+app.post("/api/validate-email", async (req, res) => {
+    const { email, buyerId } = req.body;
+
+    if (!email) {
+        return res.status(400).json({
+            status: "Invalid",
+            message: "Please enter an email address."
+        });
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let status;
+    let message;
+
+    if (!emailPattern.test(email)) {
+        status = "Invalid";
+        message = "Invalid email format.";
+    } else {
+        const domain = email.split("@")[1];
+
+        try {
+            const mxRecords = await dns.resolveMx(domain);
+
+            if (mxRecords.length > 0) {
+                status = "Valid";
+                message = "Valid email format and domain has MX records.";
+            } else {
+                status = "Invalid";
+                message = "No mail server records found for this domain.";
+            }
+        } catch (error) {
+            console.log("DNS validation error:", error);
+
+            if (error.code === "ENODATA" || error.code === "ENOTFOUND") {
+                status = "Invalid";
+                message = "No valid mail records found for this domain.";
+            } else {
+                status = "Unable to Verify";
+                message = "Unable to verify this email domain. Please try again.";
+            }
+        }
+    }
+
+    // Update MySQL only when validating a saved buyer
+    if (buyerId) {
+        const savedStatus = status === "Unable to Verify" ? "Pending" : status;
+
+        db.query(
+            "UPDATE buyers SET status = ? WHERE id = ?",
+            [savedStatus, buyerId],
+            (err) => {
+                if (err) {
+                    console.log("Buyer status update error:", err);
+                    return res.status(500).json({
+                        status: "Unable to Verify",
+                        message: "Validation completed, but result could not be saved."
+                    });
+                }
+
+                return res.json({ status, message });
+            }
+        );
+    } else {
+        return res.json({ status, message });
+    }
+});
 
 
 app.get("/test-db", (req, res) => {
@@ -367,33 +485,6 @@ app.get('/discovery', (req, res) => {
 
 
 
-app.get('/validation', (req, res) => {
-    res.render('validation.ejs');
-});
-
-app.post('/api/validate-email', (req, res) => {
-    const { email } = req.body;
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (emailPattern.test(email)) {
-        res.json({
-            status: 'Valid',
-            message: 'Email format is valid!'
-        });
-    } else {
-        res.json({
-            status: 'Invalid',
-            message: 'Please enter a valid email address.'
-        });
-    }
-});
-
-
-
-app.get('/history', (req, res) => {
-    res.render('history');
-});
 app.get('/report', (req, res) => {
     res.render('report');
 });

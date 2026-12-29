@@ -36,27 +36,27 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>buyer1@example.com</td>
-                            <td>Export Product Inquiry</td>
-                            <td>24 Dec 2026</td>
-                            <td><span class="status sent">Sent</span></td>
-                        </tr>
+    <% if (emails.length > 0) { %>
 
-                        <tr>
-                            <td>buyer2@example.com</td>
-                            <td>Business Partnership</td>
-                            <td>23 Dec 2026</td>
-                            <td><span class="status pending">Pending</span></td>
-                        </tr>
+        <% emails.forEach((email) => { %>
+            <tr>
+                <td><%= email.email %></td>
+                <td><%= email.subject %></td>
+                <td><%= new Date(email.sent_at).toLocaleDateString("en-IN") %></td>
+                <td>
+                    <span class="status <%= email.status.toLowerCase() %>">
+                        <%= email.status %>
+                    </span>
+                </td>
+            </tr>
+        <% }) %>
 
-                        <tr>
-                            <td>buyer3@example.com</td>
-                            <td>Product Catalogue</td>
-                            <td>22 Dec 2026</td>
-                            <td><span class="status failed">Failed</span></td>
-                        </tr>
-                    </tbody>
+    <% } else { %>
+        <tr>
+            <td colspan="4">No email history found.</td>
+        </tr>
+    <% } %>
+</tbody>
                 </table>
 
             </div>
