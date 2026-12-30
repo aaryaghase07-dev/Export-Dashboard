@@ -82,5 +82,3 @@ ExportFlow is a web-based dashboard designed to demonstrate the export lead gene
 - VS Code (recommended)
 
 
-## Note
-This is a demonstration project. Buyer records and reports use sample data. Email validation checks email format only,  Live buyer discovery.
